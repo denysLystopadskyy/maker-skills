@@ -3,3 +3,6 @@
 tests/fixtures/out/
 **/evals/results/
 .DS_Store
+result.json
+.slice_check.*
+.privacy-patterns

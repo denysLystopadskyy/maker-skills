@@ -1,0 +1,35 @@
+# Multi-material (dual nozzle, AMS) design notes
+
+Load this when a design uses two filaments or colours: PLA interface under PETG, TPU inserts, colour text, multi-colour logos. Labels: **src**, **est**.
+
+## Headless check is NOT_CHECKED: use the GUI
+
+- `slice_check.sh --filaments a,b` (two entries) does **not** slice. It prints `PASS=dual status=NOT_CHECKED` and exits 5. The Bambu Studio CLI 02.09 segfaults on a support interface filament with two filaments (src: tests/protocols/slice-baseline.md in the GitHub repo).
+- Verdict for any dual-material design is **NOT CHECKED**, never OK. Tell the user to open the model in Bambu Studio, assign the filaments, slice, and read the preview (support interface, purge/prime tower, filament changes, time and grams).
+- Do not propose editing a Bambu process or machine preset to make the CLI work. Never invent presets.
+
+## PLA as a support interface under PETG
+
+- Idea: print the support interface layers in a different filament that does not bond to the main part, so supports peel off cleanly. PLA interface under PETG releases better than PETG on PETG (est, general practice: dissimilar-material interfaces are the documented reason the slicer has a separate support interface filament; verify in the preview).
+- Applies where a flat overhang or bridge of PETG is unavoidable (for example a dovetail ceiling of 50-100 mm). The visible surface under the support gets a clean finish.
+- Cost: filament changes, purge waste, a prime tower, longer time. Count the waste in the plan (below).
+- Pair with an interface gap of 0.1-0.2 mm or the slicer default, est; check in the preview.
+
+## TPU inserts and soft parts
+
+- TPU does not bond reliably to PLA/PETG on a flat interface (est). Make a mechanical lock: dovetail, undercut, through-holes the TPU fills, or a snap rim.
+- TPU on a dual-nozzle printer: use the nozzle with the TPU-capable extruder path; check Bambu's filament compatibility for the X2D. TPU is not for the AMS on many setups (est; confirm against the Bambu Lab wiki for your printer).
+- TPU feet or gaskets: minimum wall 1.2 mm (est), 2 or more perimeters, slow print speed.
+
+## Colour text, logos, inlays
+
+- Text and logos in a second colour: the colour layer must be at least 0.2-0.6 mm thick (1-3 layers, est) and touch the body over its full area. The letter height is at least 1 mm for readable text (general practice).
+- Use filament changes by layer (a single colour change at one height) when possible: one change costs far less than a full multi-colour face.
+- Embossed text colour on the top face; on a vertical face every layer needs a change.
+- Prefer a flush recessed inlay with a mechanical key over a painted-on layer when the text needs to survive wear.
+
+## Purge and cost
+
+- Each filament change purges. Bambu multi-material prints produce waste (a purge tower and flushing; several grams per change, est; the real number comes from the slice preview).
+- A part with 100 colour changes can waste more filament than the part itself (est). Reduce changes: group colours by layer, use one colour change per height, shrink the prime tower, and use the nozzle-per-filament feature of the dual nozzle where each filament stays on its own nozzle.
+- Report purge/time/grams from the GUI preview when quoting a cost; do not guess.

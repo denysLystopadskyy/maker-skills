@@ -1,0 +1,10 @@
+{
+  "name": "maker",
+  "version": "0.1.0",
+  "description": "Skills for Autodesk Fusion design, FDM 3D-print part design and Bambu Studio X2D slicing.",
+  "author": {
+    "name": "Denys Lystopadskyy"
+  },
+  "license": "MIT",
+  "keywords": ["fusion", "autodesk", "fdm", "3d-printing", "bambu-studio", "cad"]
+}
