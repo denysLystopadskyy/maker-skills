@@ -31,10 +31,10 @@ Load this when a design uses two filaments or colours: PLA interface under PETG,
 ## Topo / relief with colour bands (src: Madeira relief map project)
 
 - Bands by height: one colour per layer range means each layer holds exactly one AMS colour, so the whole print has only a few filament changes (about one per band boundary, est; confirm in the slice preview), not a purge per layer.
-- A second colour on nozzle 2 (marks, text, route lines) costs nozzle switches, not purges, as long as it stays on its own nozzle (est; confirm in the slice preview). Features printed by the Bowden (second) extruder must lie at X >= 20.5 mm, see the Build volume row in `fdm-part-design`.
+- A second colour on the Bowden (second) extruder (marks, text, route lines) costs extruder switches, not purges, as long as it stays on its own extruder (est; confirm in the slice preview). Features printed by the Bowden (second) extruder must lie at X >= 20.5 mm, see the Build volume row in `fdm-part-design`.
 - Use PLA for the red marks on a PLA relief. PETG does not bond to PLA: a PETG mark on a PLA print peels off (est, from the Madeira project; confirm with a test piece).
 - Markers (icons, numbers) follow the relief: terrain height plus about 0.6 mm, keyed about 0.4 mm into the surface. Do not flat-top them at "max terrain + 1 mm": on slopes at x2 vertical exaggeration flat tops became 3-6 mm pillars. Prominence comes from colour, not height.
-- Multi-body text in Fusion: each glyph exports to 3MF as a separate object. Merge the glyphs into one body first so Bambu Studio sees one part.
+- Multi-body text in Fusion: each glyph exports to 3MF as a separate object. A Fusion Join of disjoint bodies is a no-op and leaves them separate. Merge them by rewriting the exported 3MF into one object (many shells), or export one mesh, so Bambu Studio sees one part.
 
 ## Purge and cost
 
