@@ -65,6 +65,10 @@ Typical setup, PETG part with a clean overhang or slot ceiling: PETG on nozzle 1
 
 Then: assign each filament to its nozzle in the Prepare filament list, slice, read the preview (interface layers, tower, time, grams, purge). Why PLA under PETG and what it costs: `fdm-part-design/references/multi-material.md`.
 
+## Many colours from few spools (flat prints)
+
+Layered colour mixing for flat, face-down prints (coasters, logos, pictures), not reliefs: `references/layered-colour-mixing.md` (from one video, unverified).
+
 ## Plate type and drying
 
 Plate type is set per plate at Prepare -> Plate type. PETG HF has no cool-plate temperature in the X2D profile, so it is not for the Cool Plate; use the textured plate. Drying is estimates, not Bambu specs: see the map. A wet filament (stringing, popping, rough surface) invalidates any print-quality conclusion from a slice.

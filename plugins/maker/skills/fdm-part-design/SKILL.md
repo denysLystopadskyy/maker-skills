@@ -33,7 +33,7 @@ For a design or review of a part, use all five parts. When the question is one d
 | Holes and pins | 1 mm or wider, vertical where possible. Embossed text at least 1 mm high. |
 | Sharp edges | Knife edges under 45 degrees thin out: blunt or open them. |
 | Heat | PLA softens near its glass transition, about 55-60 C (general practice), and creeps under steady load. Above about 45 C (estimate) or with constant load, use PETG or ASA. |
-| Build volume | Check the part fits the printer lying its best way. Say so when the volume was assumed. |
+| Build volume | Check the part fits the printer lying its best way. Say so when the volume was assumed. Single nozzle: 256 x 256 mm, 261 high. Dual nozzle: nozzle 2 reaches only X >= 20.5 mm (height 256), so a part that uses both nozzles is at most about 235.5 x 256 mm (src: Bambu profile `Bambu Lab X2D 0.4 nozzle.json`, `extruder_printable_area`; the path to nozzle 2 is the second entry). |
 
 The rule table is general FDM practice, not a shop's own limits, and the numbers were not individually verified against vendor sources. Slicer-measured values come from the baseline slices recorded in tests/protocols/slice-baseline.md in the GitHub repo; numbers marked estimate are mine; the coupon decides.
 
