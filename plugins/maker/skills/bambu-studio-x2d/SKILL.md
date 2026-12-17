@@ -1,6 +1,6 @@
 ---
 name: bambu-studio-x2d
-description: Use when slicing or configuring a print in Bambu Studio for a Bambu Lab X2D - which setting to change and where (walls, infill, layer height, elephant foot, supports, brim, plate type), cheap PLA test print vs final PETG print, drying filament, dual material or dual nozzle setup (support interface filament, prime tower), or when a model file must be checked for supports and slicer warnings headless before printing. Not for design decisions (orientation, bridge rules, fits, material choice) and not for modelling in Fusion.
+description: Use when slicing or configuring a print in Bambu Studio for a Bambu Lab X2D - which setting to change and where (walls, infill, layer height, elephant foot, supports, brim, plate type), cheap PLA test print vs final PETG print, drying filament, dual material or dual nozzle setup (support interface filament, prime tower, which colour goes on the left or right nozzle, AMS plus external spool, nozzle switch vs filament change cost), or when a model file must be checked for supports and slicer warnings headless before printing. Not for design decisions (orientation, bridge rules, fits, material choice) and not for modelling in Fusion.
 ---
 
 # Bambu Studio on the X2D: settings and the headless check
@@ -65,6 +65,10 @@ Typical setup, PETG part with a clean overhang or slot ceiling: PETG on nozzle 1
 
 Then: assign each filament to its nozzle in the Prepare filament list, slice, read the preview (interface layers, tower, time, grams, purge). Why PLA under PETG and what it costs: `fdm-part-design/references/multi-material.md`.
 
+## Dual nozzle: which nozzle for which colour
+
+Nozzle 2 (right, auxiliary) is a remote extruder: 3 mm retraction on PLA Basic, manual Flow Dynamics K, 200 mm/s and 1000 mm/s^2 ceiling, and Bambu steers fine detail to nozzle 1. A nozzle switch needs no flush but still needs the prime tower. Put the finest-feature colour on nozzle 1 and count changes per layer band before choosing; full facts, evidence labels and the layout method are in `references/x2d-dual-nozzle.md`. Verdict stays `NOT CHECKED` (headless cannot slice dual).
+
 ## Many colours from few spools (flat prints)
 
 Layered colour mixing for flat, face-down prints (coasters, logos, pictures), not reliefs: `references/layered-colour-mixing.md` (from one video, unverified).
@@ -81,5 +85,7 @@ Plate type is set per plate at Prepare -> Plate type. PETG HF has no cool-plate 
 | "Support pass shows support, so it fails" | The support pass is informational. Verdict is the nosupport pass plus the span rule. |
 | "Let me run the slicer binary once more" | Use `slice_check.sh` only, once per pass. No probing, no loops. |
 | "Dual check, I'll try the CLI" | Exit 5 is by design. Say `NOT CHECKED`. |
+| "Fewest purge grams wins, so the detail colour goes on nozzle 2" | Nozzle 2 is the weaker nozzle for detail. Weigh purge against risk to the finest feature (`references/x2d-dual-nozzle.md`). |
+| "Two nozzles means no prime tower" | Switching skips the flush, not the priming. Keep the tower on. |
 | "I will translate the setting names" | UI names stay English. |
 | "The label is probably this" | Not in the map as verified: say "check in your version". |
