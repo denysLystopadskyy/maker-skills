@@ -73,8 +73,7 @@ Nozzle 2 (right, auxiliary) is a remote extruder: 3 mm retraction on PLA Basic, 
 
 Wiki-sourced facts (XY compensation, elephant foot, seam, wall order, prime tower, flush, grouping, layer height, ironing) with URL tags and read date: `references/wiki-notes.md`. Symptom to action table for multi-part imports, wrong grouping, white dots, purge cost and adaptive layers: `references/multicolour-gui-traps.md`. Short form:
 
-- Multi-part 3MF: assign a filament to every part (object list, right click, or keys 1-9); no Arrange; move the parts as a group.
-- Wrong nozzle grouping: Filament Grouping -> Regroup filament -> Custom. After a hand layout do not press "Set to Optimal" (user-reported to undo a hand layout; the mechanism is unverified, it is probably the automatic Filament-Saving grouping); read the grouping window after every slice.
+- Multicolour GUI order, give all steps whenever the user reports "all parts are filament 1" or a wrong grouping: (1) assign a filament to every part of a multi-part 3MF (object list, right click, or keys 1-9; the importer gives every part filament 1), no Arrange, move the parts as a group; (2) slice, then Filament Grouping -> Regroup filament -> Custom and move the filament for the other nozzle across; (3) after every slice read the grouping window again. Do not press "Set to Optimal" after a hand layout (user-reported to undo it; the mechanism is unverified, probably the automatic Filament-Saving grouping).
 - White dots in the Preview are the seams overlay, not a defect.
 - Purge follows the number of layers that contain a colour (k colours on a layer = k - 1 changes), not the colour's area.
 - Adaptive layer height: not on a part with a precise flat slab or lock features; one fixed layer height, the same as the coupons.

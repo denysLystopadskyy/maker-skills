@@ -5,7 +5,7 @@ Date 2026-12-18. Change under test: commits `9fcf47d` (wiki-notes), `f7ed611` (m
 ## Method and limits
 
 - Six scenarios (S1-S6, prompts below) given to sonnet subagents, one run each, once against the baseline snapshot (RED) and once against the after snapshot (GREEN). Each agent was told to read only that folder, not the web and not the user's project.
-- The skills were force-loaded by the prompt ("read the SKILL.md files whose description matches"). Whether the new description words make the skill fire by itself is **not tested**; two eval cases for it were added (`bambu-studio-x2d/regroup-custom-not-optimal`, `fdm-part-design/lip-slot-rule`) and were **not run**.
+- The six subagent scenarios force-loaded the skills (the prompt told the agent to read them). Triggering was tested separately with the plugin eval harness (below).
 - One sample per scenario; sampling noise is not measured. Grading was done by reading each answer against the nine gaps below.
 - The S6 prompt sent to the agents lacked the sentence "The slicer wiki is blocked for you, don't try to fetch it" that is in the scenario list of the first plan; both RED and GREEN used the shorter prompt.
 - The agents' answers are model output about the skills, not prints. Nothing was sliced or printed.
@@ -39,6 +39,17 @@ S6 seams: pocket with two snap tabs; seam, wall order, elephant foot; same proce
 - S3 still offers "red on its own nozzle" as a purge cut, with the caveat that nozzle 2 is the weaker nozzle for fine lines (as in `x2d-dual-nozzle.md`). Left as is.
 - Agents that skipped reading `wiki-notes.md` (S1, S5) still answered correctly from `SKILL.md` and the references, so the short form in `SKILL.md` carries the main rules.
 
+## Eval harness results (2026-12-18, `claude plugin eval`, sonnet, haiku judge, 1 run, skill not named in the prompt)
+
+| Case | with plugin | without plugin | Note |
+|---|---|---|---|
+| `fdm-part-design/lip-slot-rule` | 1.0 (skill fired, lip rule caught) | 0 ("geometry is fine") | first run 0.6: the `coupon-and-xy` grader demanded NOT CHECKED although the reply correctly said FAILED; grader reworded, then 1.0 |
+| `bambu-studio-x2d/regroup-custom-not-optimal` | 1.0 | 0 | first run 0.33: reply omitted "assign every part"; `SKILL.md` section rewritten as an ordered list to give all steps; second run 0.33 (one of three judge votes), grader loosened ("external-spool (grey) filament") and then 1.0 |
+| `bambu-studio-x2d/cheap-pla-test-settings` (regression) | 1.0 | not run | `--ablation none` |
+| `fdm-part-design/peg-fit-coupon` (regression) | 1.0 | not run | `--ablation none` |
+
+Two grader edits after seeing a failure is a weakness: those two cases are now tuned to this wording and one run each is a single sample.
+
 ## Not covered
 
-Triggering without a hint; the two new eval cases; sampling variance (one run per scenario); any real Bambu Studio session (no GUI was opened, nothing was sliced).
+Sampling variance; the other existing eval cases (`headless-support-check` was skipped on purpose, it launches the slicer); any real Bambu Studio session (no GUI was opened, nothing was sliced or printed).
