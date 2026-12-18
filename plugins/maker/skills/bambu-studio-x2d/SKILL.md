@@ -74,7 +74,7 @@ Nozzle 2 (right, auxiliary) is a remote extruder: 3 mm retraction on PLA Basic, 
 Wiki-sourced facts (XY compensation, elephant foot, seam, wall order, prime tower, flush, grouping, layer height, ironing) with URL tags and read date: `references/wiki-notes.md`. Symptom to action table for multi-part imports, wrong grouping, white dots, purge cost and adaptive layers: `references/multicolour-gui-traps.md`. Short form:
 
 - Multi-part 3MF: assign a filament to every part (object list, right click, or keys 1-9); no Arrange; move the parts as a group.
-- Wrong nozzle grouping: Filament Grouping -> Regroup filament -> Custom. After a hand layout do not press "Set to Optimal" (it re-runs the automatic grouping, a project observation); read the grouping window after every slice.
+- Wrong nozzle grouping: Filament Grouping -> Regroup filament -> Custom. After a hand layout do not press "Set to Optimal" (user-reported to undo a hand layout; the mechanism is unverified, it is probably the automatic Filament-Saving grouping); read the grouping window after every slice.
 - White dots in the Preview are the seams overlay, not a defect.
 - Purge follows the number of layers that contain a colour (k colours on a layer = k - 1 changes), not the colour's area.
 - Adaptive layer height: not on a part with a precise flat slab or lock features; one fixed layer height, the same as the coupons.
@@ -98,7 +98,7 @@ Plate type is set per plate at Prepare -> Plate type. PETG HF has no cool-plate 
 | "Dual check, I'll try the CLI" | Exit 5 is by design. Say `NOT CHECKED`. |
 | "Fewest purge grams wins, so the detail colour goes on nozzle 2" | Nozzle 2 is the weaker nozzle for detail. Weigh purge against risk to the finest feature (`references/x2d-dual-nozzle.md`). |
 | "Two nozzles means no prime tower" | Switching skips the flush, not the priming. Keep the tower on. |
-| "Grouping is wrong, press Set to Optimal" | That re-runs the automatic grouping. Use Regroup filament -> Custom and move the filament by hand. |
+| "Grouping is wrong, press Set to Optimal" | Reported to undo a hand layout (probably the automatic grouping). Use Regroup filament -> Custom and move the filament by hand. |
 | "Make the red smaller to cut purge" | Purge follows the layers that contain red, not its area. Count changes per layer. |
 | "Those white dots are a broken mesh" | Seams overlay. Toggle Seams off in the Preview legend to see. |
 | "Variable layer height for smoother slopes" | Not on a part with a precise slab or lock. Fixed height, same as the coupons. |

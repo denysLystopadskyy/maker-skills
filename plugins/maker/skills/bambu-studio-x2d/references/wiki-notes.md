@@ -72,14 +72,14 @@ Labels: **wiki** = text read from the page named by the tag (index at the end); 
 
 ## Project observations (not on the wiki)
 
-- "Set to Optimal" is a button in the Filament Grouping window that re-runs the automatic grouping. After a hand layout it can move filaments back; the user's X2D layout (red in AMS, grey on nozzle 2) was kept only with Regroup -> Custom. Observed in Bambu Studio 02.09, not documented on a page I read.
+- "Set to Optimal" is a button the user reported in the grouping window; it was **not seen** on a page I read and not in the project docs. The user says it can undo a hand layout (red in AMS, grey on nozzle 2), which was kept with Regroup -> Custom. Mechanism unverified; the wiki's "optimal grouping (most filament-saving)" (W9) is the likely meaning. User-reported, Bambu Studio 02.09.
 - After import of a multi-part 3MF every part had filament 1 until each part was assigned. Observed.
 - On import, the auto grouping put all five filaments in Main nozzle. The project's explanation is that the slicer did not know the AMS held only four slots (est); the wiki says only that the slicer uses the AMS-to-nozzle pairing it is given (W9).
 
 ## Open questions
 
 1. Seam label: wiki "Back", the project settings-map "rear" (UI-verified in 02.09 per the project). One of them is the label in the user's build.
-2. Prime tower tab: wiki says Process -> Others; `settings-map.md` suggests Multimaterial. Check in the GUI.
+2. Prime tower tab: wiki says Process -> Others; `settings-map.md` lists a Multimaterial tab but only says to check which tab holds it. Check in the GUI.
 3. Precise wall: no definition read; ask the user to read the tooltip in their build before any rule is written.
 4. Whether wall loops must match between a coupon and the final part for a snap tab was not tested (the project printed coupons with 2 walls, the final part with 3).
 

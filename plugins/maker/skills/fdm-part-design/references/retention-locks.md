@@ -7,7 +7,7 @@ Load this when a flat plate (map tile, lid, card, panel) must sit in a pocket an
 | Part | Value | Note |
 |---|---|---|
 | Rear lip (base) | 45 degree underside, overhang `LIP_L` = 2.0 mm at the top face, full pocket width | The 45 degree underside prints without support |
-| Rear bevel (plate) | 45 degrees, `LIP_L` + 0.2 mm, cut as a bounded prism only through the top slab thickness | Must remove background only: assert that no relief, mark or text lies within the bevel plus margin of that edge |
+| Rear bevel (plate) | 45 degrees, `LIP_L` + 0.2 mm, cut as a bounded prism only in the top 2.2 mm of the slab (z = slab - 2.2 to slab) | Must remove background only: assert that no relief, mark or text lies within the bevel plus margin of that edge |
 | Snap tabs (base) | 2 cantilever beams in the front wall at 1/4 and 3/4 of the width; length 15.0, thickness `TAB_T` 1.2, full base height | The beam runs along the wall and bends in the layer plane |
 | Tab face | `TAB_PROUD` 1.1 mm proud of the pocket wall; plate play in that direction 1.0 mm | Preload = 1.1 - 1.0 = 0.1 mm |
 | Tab release | U cut: slot `TAB_SLOT` 1.0 behind the tab, 1.0 end slit, 1.0 slit under the tab front at z 0-2 | The tab must not touch the floor |
