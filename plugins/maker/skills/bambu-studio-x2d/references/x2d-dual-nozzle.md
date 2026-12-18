@@ -22,7 +22,7 @@ Both nozzles must be the same diameter (src-X2D). PLA melt flow limit is the sam
 - An AMS on the upper buffer inlet feeds nozzle 1, on the lower inlet nozzle 2; one AMS plus an external spool on the other nozzle is the standard Combo setup (src-X2D). AMS on nozzle 2 and a spool on nozzle 1 also works, but puts the common colours on the weaker nozzle.
 - Two AMS: one per nozzle; the binding is fixed unless a Filament Track Switch is fitted.
 - Filament Track Switch (separate accessory, firmware >= 01.01.00.00, Studio >= 2.5.3): any AMS slot to either nozzle, alternating only, **no external spool** (src-X2D). It does not add colours to a single AMS setup.
-- In Studio the nozzle without an AMS holds exactly one filament (src-H2). Set Filament Grouping to Custom and assign each filament to its nozzle by hand; the automatic Filament-Saving mode optimises purge, not detail.
+- In Studio the nozzle without an AMS holds exactly one filament (src-H2; the grouping wiki page says the same for an external spool). Set Filament Grouping to Custom and assign each filament to its nozzle by hand; the automatic Filament-Saving mode optimises purge, not detail.
 
 ## What a change costs
 
@@ -34,7 +34,7 @@ Both nozzles must be the same diameter (src-X2D). PLA melt flow limit is the sam
 - Prime per nozzle switch is small: profile `filament_prime_volume` 30 mm^3 (PLA Basic) to 60 mm^3, about 0.04-0.07 g (est, the `_nc` key meaning is inferred). A switch costs a fraction of an AMS change, whose flush is 0.1-0.8 g for most PLA pairs in the table below (est).
 - Real switch and change times on the X2D are not published; the slicer constants are lower bounds (est). Multicolor Benchy, 12 g model, stock settings: both nozzles about 20 g waste and 2.7 h, one nozzle about 70 g waste and 5.8 h (review, Notebookcheck). Skipping the prime tower made the print faster and much worse (review).
 - The idle nozzle is closed by a flow blocker; the process default `standby_temperature_delta` is -5 C.
-- Order the layers so the last filament of one layer starts the next: two colours in a layer cost one change or one switch per layer (est, how Studio sorts).
+- Order the layers so the last filament of one layer starts the next: k colours in a layer cost k - 1 changes or switches per layer (wiki: Reduce Waste during Filament Change, read 2026-12-18; Plate settings -> filament sequence can override it). Waste follows the layers that contain a colour, not its area: `multicolour-gui-traps.md`.
 - Flush volumes: `flush_data_dual_standard.txt` in the Studio install holds reference pairs in mm^3. Example (proxy colours): red to beige 630, beige to red 90, green to grey 240, grey to green 270. 1 cm^3 PLA is about 1.24 g. The real values are in the Flushing Volumes dialog.
 
 ## Alignment between nozzles

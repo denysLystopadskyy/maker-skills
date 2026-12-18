@@ -1,6 +1,6 @@
 ---
 name: bambu-studio-x2d
-description: Use when slicing or configuring a print in Bambu Studio for a Bambu Lab X2D - which setting to change and where (walls, infill, layer height, elephant foot, supports, brim, plate type), cheap PLA test print vs final PETG print, drying filament, dual material or dual nozzle setup (support interface filament, prime tower, which colour goes on the left or right nozzle, AMS plus external spool, nozzle switch vs filament change cost), or when a model file must be checked for supports and slicer warnings headless before printing. Not for design decisions (orientation, bridge rules, fits, material choice) and not for modelling in Fusion.
+description: Use when slicing or configuring a print in Bambu Studio for a Bambu Lab X2D - which setting to change and where (walls, infill, layer height, elephant foot, supports, brim, plate type), cheap PLA test print vs final PETG print, drying filament, dual material or dual nozzle setup (support interface filament, prime tower, which colour goes on the left or right nozzle, AMS plus external spool, nozzle switch vs filament change cost, Filament Grouping and Regroup, purge or flush cost, white dots in the Preview), precise-fit settings (XY hole or contour compensation, elephant foot, seam, wall order, adaptive layer height), or when a model file must be checked for supports and slicer warnings headless before printing. Not for design decisions (orientation, bridge rules, fits, material choice) and not for modelling in Fusion.
 ---
 
 # Bambu Studio on the X2D: settings and the headless check
@@ -69,6 +69,17 @@ Then: assign each filament to its nozzle in the Prepare filament list, slice, re
 
 Nozzle 2 (right, auxiliary) is a remote extruder: 3 mm retraction on PLA Basic, manual Flow Dynamics K, 200 mm/s and 1000 mm/s^2 ceiling, and Bambu steers fine detail to nozzle 1. A nozzle switch needs no flush but still needs the prime tower. Put the finest-feature colour on nozzle 1 and count changes per layer band before choosing; full facts, evidence labels and the layout method are in `references/x2d-dual-nozzle.md`. Verdict stays `NOT CHECKED` (headless cannot slice dual).
 
+## Precise fits and multicolour GUI traps
+
+Wiki-sourced facts (XY compensation, elephant foot, seam, wall order, prime tower, flush, grouping, layer height, ironing) with URL tags and read date: `references/wiki-notes.md`. Symptom to action table for multi-part imports, wrong grouping, white dots, purge cost and adaptive layers: `references/multicolour-gui-traps.md`. Short form:
+
+- Multi-part 3MF: assign a filament to every part (object list, right click, or keys 1-9); no Arrange; move the parts as a group.
+- Wrong nozzle grouping: Filament Grouping -> Regroup filament -> Custom. After a hand layout do not press "Set to Optimal" (it re-runs the automatic grouping, a project observation); read the grouping window after every slice.
+- White dots in the Preview are the seams overlay, not a defect.
+- Purge follows the number of layers that contain a colour (k colours on a layer = k - 1 changes), not the colour's area.
+- Adaptive layer height: not on a part with a precise flat slab or lock features; one fixed layer height, the same as the coupons.
+- Fit parts: XY hole and contour compensation stay 0 unless calibrated on the final profile; coupons and final part use the same process (list in `fdm-part-design/references/retention-locks.md`).
+
 ## Many colours from few spools (flat prints)
 
 Layered colour mixing for flat, face-down prints (coasters, logos, pictures), not reliefs: `references/layered-colour-mixing.md` (from one video, unverified).
@@ -87,5 +98,9 @@ Plate type is set per plate at Prepare -> Plate type. PETG HF has no cool-plate 
 | "Dual check, I'll try the CLI" | Exit 5 is by design. Say `NOT CHECKED`. |
 | "Fewest purge grams wins, so the detail colour goes on nozzle 2" | Nozzle 2 is the weaker nozzle for detail. Weigh purge against risk to the finest feature (`references/x2d-dual-nozzle.md`). |
 | "Two nozzles means no prime tower" | Switching skips the flush, not the priming. Keep the tower on. |
+| "Grouping is wrong, press Set to Optimal" | That re-runs the automatic grouping. Use Regroup filament -> Custom and move the filament by hand. |
+| "Make the red smaller to cut purge" | Purge follows the layers that contain red, not its area. Count changes per layer. |
+| "Those white dots are a broken mesh" | Seams overlay. Toggle Seams off in the Preview legend to see. |
+| "Variable layer height for smoother slopes" | Not on a part with a precise slab or lock. Fixed height, same as the coupons. |
 | "I will translate the setting names" | UI names stay English. |
 | "The label is probably this" | Not in the map as verified: say "check in your version". |

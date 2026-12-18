@@ -1,6 +1,6 @@
 # Bambu Studio settings map (X2D)
 
-Labels: **UI-verified** = the path was checked in the user's Bambu Studio (Bambu Studio 02.09). **key-verified** = the setting key exists in the X2D process or filament profile JSON (`0.20mm Standard @BBL X2D`), so the setting exists, but the exact tab and label were not checked: say "check in your version". **est** = estimate or general practice, not a Bambu spec.
+Labels: **wiki** = the path is on a Bambu Lab wiki page read 2026-12-18 (tags in `wiki-notes.md`), not checked in the user's build; **UI-verified** = the path was checked in the user's Bambu Studio (Bambu Studio 02.09). **key-verified** = the setting key exists in the X2D process or filament profile JSON (`0.20mm Standard @BBL X2D`), so the setting exists, but the exact tab and label were not checked: say "check in your version". **est** = estimate or general practice, not a Bambu spec.
 
 Profile defaults below were read from the resolved system profile `0.20mm Standard @BBL X2D` (read at runtime from the user's Bambu Studio install; profiles are never copied into this repo).
 
@@ -16,7 +16,7 @@ Profile defaults below were read from the resolved system profile `0.20mm Standa
 | Quality -> Precision -> Elephant foot compensation | 0.15 | 0.15 | 0.15; raise to 0.2-0.3 if the first layer still flares (est) |
 | Quality -> Ironing -> Ironing type | no ironing | no ironing | no ironing; top surface only if it must be smooth |
 | Quality -> Wall generator | classic in this profile; Arachne available | Arachne | Arachne |
-| Quality -> Seam -> Seam position | aligned | aligned | rear or aligned; hide on a non-visible edge |
+| Quality -> Seam -> Seam position | aligned | aligned | rear or aligned; hide on a non-visible edge (the wiki names the option "Back": check the label in your version) |
 | Strength -> Walls -> Wall loops | 2 | 2 | 3 |
 | Strength -> Top/bottom shells -> Top shell layers | 5 | 3 | 5 |
 | Strength -> Top/bottom shells -> Bottom shell layers | 3 | 3 | 4 |
@@ -29,6 +29,21 @@ Profile defaults below were read from the resolved system profile `0.20mm Standa
 | Object right-click -> Add settings, Add modifier | - | - | use to change walls or infill for one region |
 
 "Economy" means walls, infill and test-piece size. Do not raise Layer height for a test: bridges, overhangs and fits change with layer height, so the test no longer predicts the final part.
+
+## wiki paths for fit-critical parts (value is the project's choice, est unless noted)
+
+| Tab -> Section -> Setting | Value for a snap or lock part | Why |
+|---|---|---|
+| Quality -> Precision -> XY Hole Compensation (wiki W1) | 0 until calibrated | Calibrate on the final profile and filament (a hole grows by twice the value); closed holes only. The Madeira project kept 0 and tuned the fit in the model with coupons |
+| Quality -> Precision -> XY Contour Compensation (wiki W1) | 0 until calibrated | Outer size only. Same profile for coupon and final |
+| Quality -> Precision -> Elephant foot compensation (UI-verified, wiki W2) | 0.15, on for coupon and final | Slots and tab slits go through the first layer. The value is per plate type |
+| Quality -> Advanced -> Order of Walls (wiki W4; some items need Developer mode) | inner/outer (default) | Better 45 degree overhangs, e.g. an underside lip |
+| Quality -> Seam -> Seam position (UI-verified) + seam painting (wiki W3) | rear/aligned, then check the Preview | Nearest and Aligned prefer corners, which can land on a tab face or tooth; paint the seam away |
+| Quality -> Wall generator (UI-verified) | Arachne for fine detail; Classic if Arachne shows discontinuous walls on a tab (wiki W5, W6) | Same generator for coupon and final |
+| Quality -> Ironing type (UI-verified, wiki W14) | no ironing on a relief; top surfaces only on a flat top | Ironing helps only on flat tops and adds time |
+| Variable layer height (wiki W12; the page does not say where the toggle sits, check in your version) | off for a precise slab or lock | Needs the same setting on all objects for a multicolour prime tower |
+
+Process for coupons: the coupon uses the same process preset as the final part for everything that sets geometry: layer height, elephant foot, XY hole and contour compensation, wall generator and order, nozzle, filament line, plate type, speed. Cheap coupons cut size and infill only. `PLA test (economy)` has Wall loops 2: for a snap tab that carries load use the final wall loops instead (the snap-fit reference asks for 3 perimeters on the beam). Whether the wall count changes the fit was not tested in the Madeira project, which printed coupons with 2 walls and the final part with 3.
 
 ## key-verified settings (check the tab and label in your version)
 
