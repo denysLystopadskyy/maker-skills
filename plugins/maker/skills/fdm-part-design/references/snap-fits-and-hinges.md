@@ -12,6 +12,8 @@ Load this for clips, lids, hinges, dovetails, sliders and anything that bends or
 - Wall at least 3 perimeters for the beam, no infill reliance.
 - PLA clips relax and crack over time. For repeated use choose PETG/ASA, or nylon (PA) for fatigue.
 
+- Lip plus tabs holding a plate in a pocket (45 degree lip, slot, tooth, preload): `retention-locks.md`. The lip must be longer than the tab slot by 0.8 mm or more.
+
 ## Living hinge
 
 - PETG or TPU/PP only. PLA living hinges crack. (general practice)

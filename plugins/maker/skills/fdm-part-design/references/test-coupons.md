@@ -32,6 +32,10 @@ PETG: add about 0.1 mm (est). Fine nozzle (0.2): the same clearances work, the s
 
 - Strip with 5 holes, 0.1 mm steps. Press the real insert, nut or magnet in. Choose the hole that holds it with firm hand pressure.
 
+## Full-size fit coupon (for a snap, lip or tab lock)
+
+A boundary coupon of a peg does not test a lock. For a lip plus snap tabs print a slice of the real geometry at full depth and height with a floor (one tab, the side walls, the lip, a strip of the front wall) and the real mating plate, cut to the same width. Same process as the final part: layer height, elephant foot compensation, XY hole and contour compensation (0 unless calibrated), wall generator and order, nozzle, filament line, plate type. Economise on infill and width only. Details, rules and the report list: `retention-locks.md`.
+
 ## Reporting
 
 After the coupon, tell the user the exact value chosen and the dimension in the model that changed. Never say the fit "will work" before the coupon has been printed or the same fit has been measured on this printer.
