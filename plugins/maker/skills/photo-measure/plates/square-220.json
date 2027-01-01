@@ -1,0 +1,72 @@
+{
+ "name": "square-220",
+ "about": "Origin is the printed ruler zero; x right, y up, mm. Marker x,y is its lower-left corner.",
+ "dictionary": "DICT_4X4_50",
+ "plate": [
+  -10,
+  -10,
+  210,
+  210
+ ],
+ "thickness": 3.0,
+ "scale_x": 1.0,
+ "scale_y": 1.0,
+ "calibrated": false,
+ "markers": [
+  {
+   "id": 7,
+   "x": 8,
+   "y": 8,
+   "size": 30
+  },
+  {
+   "id": 10,
+   "x": 162,
+   "y": 8,
+   "size": 30
+  },
+  {
+   "id": 13,
+   "x": 162,
+   "y": 162,
+   "size": 30
+  },
+  {
+   "id": 15,
+   "x": 8,
+   "y": 162,
+   "size": 30
+  }
+ ],
+ "pattern": {
+  "grid": {
+   "from": 50,
+   "to": 150,
+   "step": 10,
+   "width": 0.8
+  },
+  "ruler_band": 14,
+  "circles": [
+   [
+    100,
+    23,
+    12
+   ],
+   [
+    177,
+    100,
+    12
+   ],
+   [
+    100,
+    177,
+    12
+   ],
+   [
+    23,
+    100,
+    12
+   ]
+  ]
+ }
+}

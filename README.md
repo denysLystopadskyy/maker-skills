@@ -14,6 +14,7 @@ claude plugin install maker@maker-skills
 - `fusion-design`: parametric modelling in Autodesk Fusion through its local MCP server, with a manual recipe
 - `fdm-part-design`: wall thickness, tolerances, overhangs, bridges and orientation for FDM printing
 - `bambu-studio-x2d`: Bambu Studio setting paths for the X2D and a headless slice check
+- `photo-measure`: real sizes from one photo that shows the printed measuring plate (220 mm, CSI-style scale with coded corners)
 
 ## Commands
 
@@ -25,6 +26,7 @@ claude plugin install maker@maker-skills
 - macOS with Bambu Studio 02.09 (default path /Applications/BambuStudio.app; profiles read from ~/Library/Application Support/BambuStudio). Override with BAMBU and BAMBU_PROFILES.
 - python3 and bash. Autodesk Fusion with Preferences > General > API > Fusion MCP Server switched on (local port 27182) for modelling.
 - Printer: Bambu Lab X2D.
+- `photo-measure` installs opencv-python-headless, numpy and pillow into its own environment in ~/.cache on first use (needs network once).
 
 ## Known limitations
 
@@ -34,6 +36,7 @@ claude plugin install maker@maker-skills
 - The check sees warnings and support placement. It does not see bridge sag, surface quality, fit tolerances or warping. Bridge spans over 30 mm are judged by a rule, because the slicer does not warn about them.
 - fusion-design builds a new document each run; it does not edit your existing designs.
 - Design numbers are general FDM practice, marked as estimates; print a test coupon.
+- photo-measure was tested on synthetic photos only. It assumes straight edges you can see and no strong lens distortion (no 0.5x camera).
 - Not affiliated with Autodesk or Bambu Lab; names are used to describe compatibility.
 
 ## Safety
