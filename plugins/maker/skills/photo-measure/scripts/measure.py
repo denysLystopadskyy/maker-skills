@@ -286,12 +286,16 @@ class Photo:
         g, (x0, y0, x1, y1) = pat["grid"], self.plate["plate"]
         inside = ((p >= g["from"] - 1) & (p <= g["to"] + 1)).all(1)
         off = np.abs((p - g["from"] + g["step"] / 2) % g["step"] - g["step"] / 2)     # distance to a line's centre
-        on = inside & (np.abs(off - g["width"] / 2) < tol).any(1)
+        line = np.rint((p - g["from"]) / g["step"]) * g["step"] + g["from"]              # the line each point is nearest to
+        half = np.where(line % g.get("major_step", 1e9) == 0, g.get("major_width", g["width"]), g["width"]) / 2
+        on = inside & (np.abs(off - half) < tol).any(1)
         on_plate = (p[:, 0] > x0 - tol) & (p[:, 0] < x1 + tol) & (p[:, 1] > y0 - tol) & (p[:, 1] < y1 + tol)
         b = pat["ruler_band"]
         on |= on_plate & ~((p > [x0 + b, y0 + b]) & (p < [x1 - b, y1 - b])).all(1)
         for m in self.plate["markers"]:
             on |= ((p > [m["x"] - tol, m["y"] - tol]) & (p < [m["x"] + m["size"] + tol, m["y"] + m["size"] + tol])).all(1)
+        for x2, y2, x3, y3 in pat.get("boxes", []):
+            on |= ((p > [x2 - tol, y2 - tol]) & (p < [x3 + tol, y3 + tol])).all(1)
         for cx, cy, r in pat["circles"]:
             on |= np.hypot(p[:, 0] - cx, p[:, 1] - cy) < r + tol
         return on

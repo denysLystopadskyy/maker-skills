@@ -37,3 +37,11 @@ Eval `photo-measure/turned-box` (sonnet, 1 run, `--ablation none`, needs `--scaf
 ## Not covered
 
 A real print and real photos, round or irregular items, glossy or transparent items, glare on the plate, a bent plate, the 0.5x camera. HEIC was checked once with a converted synthetic photo (128.1 against 128 mm).
+
+## 2027-01-02: grid over the whole plate
+
+The pattern changed: 10 mm grid over the plate except the corner squares, thicker every 50 mm, round targets on grid crossings. Corner squares and rulers are unchanged. `plates/square-220.json` describes the new lines, and tests and the eval photo use the new pattern.
+
+- 19 script tests pass, one new: flat items whose edges lie on the thin and thick outer lines.
+- The same 24 random boxes: 72 of 72 sizes inside the stated ±, 15 with the "two edges" note, mean error 0.2 to 0.3 mm, worst 1.6 mm.
+- The eval was not run again after this change.
