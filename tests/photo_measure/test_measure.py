@@ -38,6 +38,13 @@ class T(unittest.TestCase):
                 a, b = self.size(p, (59, 92, 131, 92), (101, 69, 101, 111), level="plate+0.5")
                 self.assertMm(a, 70, 0.5); self.assertMm(b, 40, 0.5)
 
+    def test_big_flat_item_reaching_the_outer_grid(self):
+        for x, y, w, d in ((29.6, 62, 140.8, 70), (62, 30, 71, 130), (50, 100, 100, 50)):       # edges on thin and thick lines
+            with self.subTest(x=x, y=y):
+                p = self.shot(scene.Cam(25, 15), [dict(x=x, y=y, w=w, d=d, z0=0, h=0.5)])
+                a, b = self.size(p, (x - 1, y + d / 2 + 3, x + w + 1, y + d / 2 + 3), (x + w / 2 + 3, y - 1, x + w / 2 + 3, y + d + 1), level="plate+0.5")
+                self.assertMm(a, w, 0.6); self.assertMm(b, d, 0.6)
+
     def test_raised_top_needs_level(self):
         p = self.shot(scene.Cam(30, 20), [dict(x=60, y=70, w=80, d=50, z0=0, h=40)])
         good, = self.size(p, (59, 95, 141, 95), level="plate+40")
